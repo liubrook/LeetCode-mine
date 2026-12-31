@@ -3,8 +3,6 @@
 
 // 给你一个二维整数数组 edges ，其中 edges[i] = [ui, vi] 表示在节点 ui 和 vi 之间存在一条边。请你找出并返回 edges 所表示星型图的中心节点。
 
-
-
 // 示例 1：
 
 // https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2021/03/14/star_graph.png
@@ -16,7 +14,6 @@
 // 输入：edges = [[1, 2], [5, 1], [1, 3], [1, 4]]
 // 输出：1
 
-
 // 提示：
 
 // 3 <= n <= 105
@@ -26,11 +23,26 @@
 // ui != vi
 // 题目数据给出的 edges 表示一个有效的星型图
 
-
 /**
  * @param {number[][]} edges
  * @return {number}
  */
 var findCenter = function (edges) {
-  return edges[0][0] === edges[1][0] || edges[0][0] === edges[1][1] ? edges[0][0] : edges[0][1];
+  return edges[0][0] === edges[1][0] || edges[0][0] === edges[1][1]
+    ? edges[0][0]
+    : edges[0][1];
+};
+
+var findCenter = function (edges) {
+  const n = edges.length + 1;
+  const degrees = new Array(n + 1).fill(0);
+  for (const edge of edges) {
+    degrees[edge[0]]++;
+    degrees[edge[1]]++;
+  }
+  for (let i = 1; ; i++) {
+    if (degrees[i] === n - 1) {
+      return i;
+    }
+  }
 };
